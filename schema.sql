@@ -40,4 +40,11 @@ CREATE TABLE IF NOT EXISTS registrations (
 );
 CREATE INDEX IF NOT EXISTS idx_events_venue_start ON events(venue_id, starts_at);
 CREATE INDEX IF NOT EXISTS idx_registrations_event ON registrations(event_id);
+CREATE TABLE IF NOT EXISTS event_assignments (
+    event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+    participant_id INTEGER NOT NULL REFERENCES participants(id),
+    role TEXT NOT NULL CHECK (role IN ('Speaker', 'Volunteer')),
+    PRIMARY KEY (event_id, role)
+);
+CREATE INDEX IF NOT EXISTS idx_event_assignments_participant ON event_assignments(participant_id);
 COMMIT;

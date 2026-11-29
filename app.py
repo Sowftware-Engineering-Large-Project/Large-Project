@@ -16,7 +16,7 @@ def create_app():
     if not frontend.is_dir():
         frontend = project.parent / "front end"
     app.config["TECHFEST_FRONTEND"] = frontend
-    app.config["TECHFEST_TEAM_PASSWORD"] = os.environ.get("TECHFEST_TEAM_PASSWORD")
+    app.config["TECHFEST_TEAM_PASSWORD"] = os.environ.get("TECHFEST_TEAM_PASSWORD", "Password123")
     db.init_app(app)
     app.register_blueprint(workspace)
 

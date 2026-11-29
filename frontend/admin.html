@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin | CLE TechFest</title>
   <link rel="stylesheet" href="styles.css?v=5">
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -20,12 +20,36 @@
     </nav>
   </div></header>
   <main class="shell" id="main-content">
-    <div class="page-intro"><h1>Admin</h1><p>Manage festival venues and events.</p></div>
-    <section class="panel festival-panel"><h2>Current festival</h2><p id="festival-summary"></p></section><div class="grid"><section class="panel"><h2>Venues</h2>
-        <form id="venue-form"><label>Name<input name="name"  required></label><label>Capacity<input name="capacity" type="number" min="1" step="1" required></label><div class="actions"><button>Save venue</button><button type="button" class="secondary" data-reset>Clear</button></div><p class="feedback" role="status"></p></form>
+    <div class="page-intro"><h1>Admin</h1><p>Manage festivals, venues, events, and assignments.</p></div>
+    <section class="panel festival-panel">
+      <h2>Festivals</h2>
+      <form id="festival-form">
+        <label>Name<input name="name" required maxlength="200"></label>
+        <label>Start date<input name="start_date" type="date" required></label>
+        <label>End date<input name="end_date" type="date" required></label>
+        <div class="actions"><button>Save festival</button><button type="button" class="secondary" data-reset>Clear</button></div>
+        <p class="feedback" role="status"></p>
+      </form>
+      <div id="festival-list" class="record-list"></div>
+    </section>
+    <div class="grid"><section class="panel"><h2>Venues</h2>
+        <form id="venue-form"><label>Name<input name="name" required maxlength="200"></label><label>Capacity<input name="capacity" type="number" min="1" step="1" required></label><div class="actions"><button>Save venue</button><button type="button" class="secondary" data-reset>Clear</button></div><p class="feedback" role="status"></p></form>
         <div id="venue-list" class="record-list"></div></section>
       <section class="panel"><h2>Events</h2>
-        <form id="event-form"><label>Title<input name="title"  required></label><label>Venue<select name="venue_id" required></select></label><label>Starts<input name="starts_at" type="datetime-local" required></label><label>Ends<input name="ends_at" type="datetime-local" required></label><label>Capacity<input name="capacity" type="number" min="1" step="1" required></label><label>Description<textarea name="description" rows="2" required></textarea></label><div class="actions"><button>Save event</button><button type="button" class="secondary" data-reset>Clear</button></div><p class="feedback" role="status"></p></form>
+        <form id="event-form">
+          <label>Title<input name="title" required maxlength="200"></label>
+          <label>Festival<select name="festival_id" required></select></label>
+          <label>Venue<select name="venue_id" required></select></label>
+          <label>Starts<input name="starts_at" type="datetime-local" required></label>
+          <label>Ends<input name="ends_at" type="datetime-local" required></label>
+          <label>Capacity<input name="capacity" type="number" min="1" step="1" required></label>
+          <label>Description<textarea name="description" rows="2" required maxlength="2000"></textarea></label>
+          <label>Speaker<select name="speaker_id"></select></label>
+          <label>Volunteer<select name="volunteer_id"></select></label>
+          <p>Add speaker and volunteer profiles on the <a href="attendees.html">Attendees</a> page.</p>
+          <div class="actions"><button>Save event</button><button type="button" class="secondary" data-reset>Clear</button></div>
+          <p class="feedback" role="status"></p>
+        </form>
         <div id="admin-event-list" class="record-list"></div></section></div>
   </main>
   <footer class="site-footer"><div class="shell"><strong>CLE TechFest</strong><span>Sprint 5 preview · Use fictional information only.</span></div></footer>

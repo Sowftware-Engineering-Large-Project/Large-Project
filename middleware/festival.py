@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from .errors import InvalidRecord
+
 @dataclass
 class Festival:
     id: int
@@ -25,7 +27,9 @@ class Festival:
 
         return True
 
+    def require_event_dates(self, starts_at, ends_at):
+        if starts_at.date().isoformat() < self.start_date or ends_at.date().isoformat() > self.end_date:
+            raise InvalidRecord(f"Keep the event within {self.start_date} to {self.end_date}.")
 
-
-
-
+    def to_record(self):
+        return {"name": self.name, "start_date": self.start_date, "end_date": self.end_date}
