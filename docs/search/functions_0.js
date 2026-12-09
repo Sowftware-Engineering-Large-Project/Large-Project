@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['_5f_5finit_5f_5f_0',['__init__',['../classmiddleware_1_1records_1_1_invalid_record.html#a226303fa44c1d22215892865c282e43d',1,'middleware::records::InvalidRecord']]]
+  ['_5f_5finit_5f_5f_0',['__init__',['../classmiddleware_1_1errors_1_1_invalid_record.html#a1b09b05e647845d3fc008fdfbc26878f',1,'middleware::errors::InvalidRecord']]]
 ];
