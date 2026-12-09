@@ -7,7 +7,8 @@ from flask import Blueprint, current_app, redirect, request, send_from_directory
 
 import db
 
-from .records import InvalidRecord, read_state, save_record
+from .errors import InvalidRecord
+from .records import read_state, save_record
 
 workspace = Blueprint("techfest", __name__, url_prefix="/techfest")
 ASSETS = {"index.html", "events.html", "attendees.html", "registration.html",
@@ -62,7 +63,7 @@ def state():
 @workspace.post("/api/<table>")
 @workspace.patch("/api/<table>/<int:record_id>")
 def write(table, record_id=None):
-    if table not in ("venues", "events", "participants", "registrations"):
+    if table not in db.TABLES:
         return {"error": "Unknown resource."}, 404
     if record_id is not None and table == "registrations":
         return {"error": "Registrations can only be created here."}, 405

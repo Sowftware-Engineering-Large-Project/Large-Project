@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CLE_TFMS<span id="projectnumber">&#160;Verison 5</span>
+   <div id="projectname">CLE_TFMS<span id="projectnumber">&#160;Sprint 8</span>
    </div>
    <div id="projectbrief">Cleveland Technology Festival Management System</div>
   </td>
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('app_8py_source
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> frontend.is_dir():</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        frontend = project.parent / <span class="stringliteral">&quot;front end&quot;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    app.config[<span class="stringliteral">&quot;TECHFEST_FRONTEND&quot;</span>] = frontend</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    app.config[<span class="stringliteral">&quot;TECHFEST_TEAM_PASSWORD&quot;</span>] = os.environ.get(<span class="stringliteral">&quot;TECHFEST_TEAM_PASSWORD&quot;</span>)</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    app.config[<span class="stringliteral">&quot;TECHFEST_TEAM_PASSWORD&quot;</span>] = os.environ.get(<span class="stringliteral">&quot;TECHFEST_TEAM_PASSWORD&quot;</span>, <span class="stringliteral">&quot;Password123&quot;</span>)</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <a class="code hl_function" href="namespacedb.html#a1ba4ef708b9e588a432c0ef3bc6392a6">db.init_app</a>(app)</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    app.register_blueprint(workspace)</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
@@ -149,8 +149,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('app_8py_source
 </div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="namespaceapp.html#a675b4ea702c13dc4b8c05f985a25b496">   33</a></span>app = <a class="code hl_function" href="namespaceapp.html#aac44c8bda87115cb78ea9710723afb59">create_app</a>()</div>
 <div class="ttc" id="anamespaceapp_html_aac44c8bda87115cb78ea9710723afb59"><div class="ttname"><a href="namespaceapp.html#aac44c8bda87115cb78ea9710723afb59">app.create_app</a></div><div class="ttdeci">create_app()</div><div class="ttdef"><b>Definition</b> <a href="#l00010">app.py:10</a></div></div>
-<div class="ttc" id="anamespacedb_html_a1ba4ef708b9e588a432c0ef3bc6392a6"><div class="ttname"><a href="namespacedb.html#a1ba4ef708b9e588a432c0ef3bc6392a6">db.init_app</a></div><div class="ttdeci">init_app(app)</div><div class="ttdef"><b>Definition</b> <a href="db_8py_source.html#l00146">db.py:146</a></div></div>
-<div class="ttc" id="anamespacedb_html_aa98df63d22c6a1ce610df94d2c1abcc1"><div class="ttname"><a href="namespacedb.html#aa98df63d22c6a1ce610df94d2c1abcc1">db.is_initialized</a></div><div class="ttdeci">is_initialized()</div><div class="ttdef"><b>Definition</b> <a href="db_8py_source.html#l00028">db.py:28</a></div></div>
+<div class="ttc" id="anamespacedb_html_a1ba4ef708b9e588a432c0ef3bc6392a6"><div class="ttname"><a href="namespacedb.html#a1ba4ef708b9e588a432c0ef3bc6392a6">db.init_app</a></div><div class="ttdeci">init_app(app)</div><div class="ttdef"><b>Definition</b> <a href="db_8py_source.html#l00167">db.py:167</a></div></div>
+<div class="ttc" id="anamespacedb_html_aa98df63d22c6a1ce610df94d2c1abcc1"><div class="ttname"><a href="namespacedb.html#aa98df63d22c6a1ce610df94d2c1abcc1">db.is_initialized</a></div><div class="ttdeci">is_initialized()</div><div class="ttdef"><b>Definition</b> <a href="db_8py_source.html#l00029">db.py:29</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

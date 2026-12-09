@@ -7,6 +7,7 @@ from flask import current_app, g
 from flask.cli import with_appcontext
 
 TABLES = ("festivals", "venues", "events", "participants", "registrations")
+REQUIRED_TABLES = (*TABLES, "event_assignments")
 
 
 def get_db():
@@ -26,7 +27,7 @@ def close_db(_error=None):
 
 
 def is_initialized():
-    """Check that the database file and all Sprint 5 tables exist."""
+    """Check that the current schema has been installed."""
     if not current_app.config["DATABASE"].is_file():
         return False
 
@@ -36,7 +37,7 @@ def is_initialized():
             "SELECT name FROM sqlite_master WHERE type = 'table'"
         )
     }
-    return set(TABLES).issubset(tables)
+    return set(REQUIRED_TABLES).issubset(tables)
 
 
 def require_initialized():
@@ -47,7 +48,7 @@ def require_initialized():
 @click.command("init-db")
 @with_appcontext
 def init_db_command():
-    """Create the Sprint 5 tables without clearing existing data."""
+    """Install the current schema without clearing existing data."""
     database_path = current_app.config["DATABASE"]
     database_path.parent.mkdir(parents=True, exist_ok=True)
     schema = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
@@ -95,14 +96,34 @@ def seed_demo_command(start_date):
             "INSERT INTO festivals (name, start_date, end_date) VALUES (?, ?, ?)",
             (festival_name, start, end),
         ).lastrowid
-        venue_id = connection.execute(
-            "INSERT INTO venues (name, capacity) VALUES (?, ?)",
-            ("Demo Hall", 30),
-        ).lastrowid
+        venue = connection.execute(
+            "SELECT id, capacity FROM venues WHERE trim(name) = ? COLLATE NOCASE ORDER BY id LIMIT 1",
+            ("Demo Hall",),
+        ).fetchone()
+        if venue is None:
+            venue_id = connection.execute(
+                "INSERT INTO venues (name, capacity) VALUES (?, ?)", ("Demo Hall", 30),
+            ).lastrowid
+            venue_capacity = 30
+        else:
+            venue_id, venue_capacity = venue
         participant_id = connection.execute(
             "INSERT INTO participants (name, contact_info, type) VALUES (?, ?, ?)",
             ("Demo Participant", "demo@example.com", "Student"),
         ).lastrowid
+        # Allow repeated demo festivals without double-booking their shared venue.
+        slot = next(
+            ((f"{start}T{hour:02}:00:00", f"{start}T{hour + 1:02}:00:00")
+             for hour in (*range(10, 23), *range(0, 10))
+             if not connection.execute(
+                 "SELECT 1 FROM events WHERE venue_id = ? AND status = 'Scheduled' "
+                 "AND starts_at < ? AND ends_at > ?",
+                 (venue_id, f"{start}T{hour + 1:02}:00:00", f"{start}T{hour:02}:00:00"),
+             ).fetchone()),
+            None,
+        )
+        if slot is None:
+            raise click.ClickException("Demo Hall has no available hour on that date.")
         event_id = connection.execute(
             """
             INSERT INTO events (
@@ -111,7 +132,7 @@ def seed_demo_command(start_date):
             """,
             (
                 festival_id, venue_id, "Intro to CLE TechFest", "Sample event",
-                f"{start}T10:00:00", f"{start}T11:00:00", 20,
+                *slot, min(20, venue_capacity),
             ),
         ).lastrowid
         registration_id = connection.execute(
@@ -136,8 +157,8 @@ def check_db_command():
         raise click.ClickException(f"Found {len(violations)} foreign key violation(s).")
 
     click.echo(f"Database: {current_app.config['DATABASE']}")
-    for table in TABLES:
-        # Table names come from the fixed TABLES constant.
+    for table in REQUIRED_TABLES:
+        # Table names come from the fixed REQUIRED_TABLES constant.
         count = connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
         click.echo(f"{table}: {count}")
     click.echo("Foreign key check passed.")

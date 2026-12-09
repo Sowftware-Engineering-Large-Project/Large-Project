@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['venue_0',['Venue',['../classmiddleware_1_1venue_1_1_venue.html',1,'middleware::venue']]]
+  ['invalidrecord_0',['InvalidRecord',['../classmiddleware_1_1errors_1_1_invalid_record.html',1,'middleware::errors']]]
 ];

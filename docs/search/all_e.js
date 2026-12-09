@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['validators_0',['VALIDATORS',['../namespacemiddleware_1_1records.html#aca054ce524c84d47632021b07478fa57',1,'middleware::records']]],
-  ['venue_1',['Venue',['../classmiddleware_1_1venue_1_1_venue.html',1,'middleware::venue']]],
-  ['venue_2epy_2',['venue.py',['../venue_8py.html',1,'']]],
-  ['venue_5fid_3',['venue_id',['../classmiddleware_1_1event_1_1_event.html#a5a0c8f860a5b622ac2d89803703592eb',1,'middleware::event::Event']]],
-  ['venue_5fvalues_4',['venue_values',['../namespacemiddleware_1_1records.html#a2998950a14c567204afc53a756a06354',1,'middleware::records']]]
+  ['update_5fdetails_0',['update_details',['../classmiddleware_1_1event_1_1_event.html#a743f2dca9a21a36f32ba88e889851a29',1,'middleware.event.Event.update_details()'],['../classmiddleware_1_1festival_1_1_festival.html#a6f4d903f18d67800bdac5abde91b786b',1,'middleware.festival.Festival.update_details()'],['../classmiddleware_1_1festival__admin_1_1_festival_admin.html#a1fb284645a35f5f568563eab607cd50a',1,'middleware.festival_admin.FestivalAdmin.update_details(self, name, email)']]],
+  ['update_5fevent_1',['update_event',['../classmiddleware_1_1festival__admin_1_1_festival_admin.html#aca98ed4c0f90f44291a55ccc2c69abcc',1,'middleware::festival_admin::FestivalAdmin']]],
+  ['update_5ffestival_2',['update_festival',['../classmiddleware_1_1festival__admin_1_1_festival_admin.html#a908f9e1f978940f6a6829cd91aeca462',1,'middleware::festival_admin::FestivalAdmin']]]
 ];
