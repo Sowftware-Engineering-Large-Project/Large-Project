@@ -1,24 +1,43 @@
-"""Validate and persist the Sprint 5 team workflows."""
+"""Validate workspace requests and persist records."""
 
-from datetime import datetime
+from collections import Counter
+from datetime import date, datetime
 
 from db import TABLES
 
-PARTICIPANT_TYPES = {"Student", "Professional", "Speaker", "Volunteer"}
+from .errors import InvalidRecord
+from .event import Event
+from .event_capacity import EventCapacity, MAX_VENUE_CAPACITY
+from .festival import Festival
+from .festival_admin import FestivalAdmin
+from .speaker import Speaker
+from .venue import Venue
+from .volunteer import Volunteer
+
+ASSIGNMENT_TYPES = {"speaker_id": Speaker, "volunteer_id": Volunteer}
+PARTICIPANT_TYPES = {"Student", "Professional", Speaker.role, Volunteer.role}
 MAX_SQLITE_ID = 2**63 - 1
 
 
-class InvalidRecord(ValueError):
-    def __init__(self, message, status=400):
-        super().__init__(message)
-        self.status = status
-
-
 def read_state(connection):
-    return {
+    state = {
         table: [dict(row) for row in connection.execute(f"SELECT * FROM {table} ORDER BY id")]
         for table in TABLES
     }
+    active = Counter(row["event_id"] for row in state["registrations"] if row["status"] == "Active")
+    assignments = {
+        (row["event_id"], row["role"]): row["participant_id"]
+        for row in connection.execute("SELECT event_id, role, participant_id FROM event_assignments")
+    }
+    venues = {row["id"]: row["capacity"] for row in state["venues"]}
+    for event in state["events"]:
+        capacity = EventCapacity(min(event["capacity"], venues[event["venue_id"]]), active[event["id"]])
+        event["active_registrations"] = capacity.active
+        event["remaining_capacity"] = capacity.remaining if event["status"] == "Scheduled" else 0
+        for field, participant_type in ASSIGNMENT_TYPES.items():
+            event[field] = assignments.get((event["id"], participant_type.role))
+    state["max_venue_capacity"] = MAX_VENUE_CAPACITY
+    return state
 
 
 def text(payload, key, label, limit=200):
@@ -57,9 +76,24 @@ def get_record(connection, table, record_id, label):
     return row
 
 
+def calendar_date(payload, key, label):
+    value = payload.get(key)
+    try:
+        parsed = date.fromisoformat(value)
+        if parsed.isoformat() == value:
+            return value
+    except (TypeError, ValueError):
+        pass
+    raise InvalidRecord(f"Enter a valid {label} in YYYY-MM-DD format.")
+
+
 def venue_values(connection, payload, existing):
     name = text(payload, "name", "a venue name")
-    capacity = integer(payload, "capacity", "capacity", 2**53 - 1)
+    capacity = integer(payload, "capacity", "venue capacity", MAX_VENUE_CAPACITY)
+    other_names = connection.execute("SELECT name FROM venues WHERE id IS NOT ?",
+                                     (existing["id"] if existing else None,))
+    if any(row["name"].strip().casefold() == name.casefold() for row in other_names):
+        raise InvalidRecord("A venue with that name already exists.", 409)
     if existing and connection.execute(
         "SELECT 1 FROM events WHERE venue_id = ? AND status = 'Scheduled' AND capacity > ?",
         (existing["id"], capacity),
@@ -68,10 +102,14 @@ def venue_values(connection, payload, existing):
     return {"name": name, "capacity": capacity}
 
 
-def participant_values(_connection, payload, _existing):
+def participant_values(connection, payload, existing):
     participant_type = text(payload, "type", "a participant type")
     if participant_type not in PARTICIPANT_TYPES:
         raise InvalidRecord("Choose a valid participant type.")
+    if existing and existing["type"] != participant_type and connection.execute(
+        "SELECT 1 FROM event_assignments WHERE participant_id = ?", (existing["id"],)
+    ).fetchone():
+        raise InvalidRecord("Remove this participant's event assignments before changing their type.", 409)
     return {
         "name": text(payload, "name", "a participant name"),
         "contact_info": text(payload, "contact_info", "contact information"),
@@ -79,31 +117,69 @@ def participant_values(_connection, payload, _existing):
     }
 
 
-def event_values(connection, payload, existing):
-    venue_id = integer(payload, "venue_id", "venue")
-    venue = get_record(connection, "venues", venue_id, "Venue")
-    festival = (get_record(connection, "festivals", existing["festival_id"], "Festival")
-                if existing else connection.execute("SELECT * FROM festivals ORDER BY id LIMIT 1").fetchone())
-    if festival is None:
-        raise InvalidRecord("Initialize a festival before adding events.", 409)
+def save_festival(connection, payload, existing):
+    start = calendar_date(payload, "start_date", "festival start date")
+    end = calendar_date(payload, "end_date", "festival end date")
+    name = text(payload, "name", "a festival name")
+    festival = Festival.from_row(existing) if existing else Festival(None, name, start, end)
+    if not festival.update_details(name, start, end):
+        raise InvalidRecord("The festival must end on or after its start date.")
+    if existing:
+        FestivalAdmin.update_festival(connection, festival)
+    else:
+        FestivalAdmin.create_festival(connection, festival)
 
-    starts = timestamp(payload, "starts_at", "start date and time")
-    ends = timestamp(payload, "ends_at", "end date and time")
-    if ends <= starts:
-        raise InvalidRecord("The event must end after it starts.")
-    if starts.date().isoformat() < festival["start_date"] or ends.date().isoformat() > festival["end_date"]:
-        raise InvalidRecord(f"Keep the event within {festival['start_date']} to {festival['end_date']}.")
 
-    capacity = integer(payload, "capacity", "capacity", 2**53 - 1)
-    if capacity > venue["capacity"]:
-        raise InvalidRecord("Event capacity cannot exceed the venue capacity.")
-    return {
-        "festival_id": festival["id"], "venue_id": venue_id,
+def event_assignments(connection, payload, event_id):
+    current = dict(connection.execute(
+        "SELECT role, participant_id FROM event_assignments WHERE event_id = ?", (event_id,)
+    ).fetchall())
+    assignments = []
+    for field, participant_type in ASSIGNMENT_TYPES.items():
+        participant_id = current.get(participant_type.role)
+        if field in payload:
+            participant_id = (None if payload[field] is None
+                              else integer(payload, field, participant_type.role.lower()))
+        if participant_id is not None:
+            row = get_record(connection, "participants", participant_id, "Participant")
+            assignments.append(participant_type.from_row(row))
+    return assignments
+
+
+def save_event(connection, payload, existing):
+    if payload == {"status": "Cancelled"} and existing:
+        FestivalAdmin.cancel_event(connection, Event.from_row(existing))
+        return
+
+    venue = Venue.from_row(get_record(connection, "venues", integer(payload, "venue_id", "venue"), "Venue"))
+    if "festival_id" in payload:
+        festival_id = integer(payload, "festival_id", "festival")
+        if existing and festival_id != existing["festival_id"]:
+            raise InvalidRecord("The event must stay with its original festival.")
+        festival_row = get_record(connection, "festivals", festival_id, "Festival")
+    elif existing:
+        festival_row = get_record(connection, "festivals", existing["festival_id"], "Festival")
+    else:
+        festival_row = connection.execute("SELECT * FROM festivals ORDER BY id LIMIT 1").fetchone()
+    if festival_row is None:
+        raise InvalidRecord("Create a festival before adding events.", 409)
+    festival = Festival.from_row(festival_row)
+
+    details = {
         "title": text(payload, "title", "an event title"),
         "description": text(payload, "description", "an event description", 2000),
-        "starts_at": starts.isoformat(timespec="seconds"),
-        "ends_at": ends.isoformat(timespec="seconds"), "capacity": capacity,
+        "starts_at": timestamp(payload, "starts_at", "start date and time"),
+        "ends_at": timestamp(payload, "ends_at", "end date and time"),
+        "capacity": integer(payload, "capacity", "event capacity", MAX_VENUE_CAPACITY),
     }
+    event = (Event.from_row(existing) if existing
+             else Event(None, festival.id, venue.venue_id, **details))
+    event.update_details(**details)
+    assignments = event_assignments(connection, payload, event.event_id)
+    if existing:
+        FestivalAdmin.update_event(connection, event, festival, venue, assignments)
+    else:
+        FestivalAdmin.create_event(connection, event, festival, venue, assignments)
 
 
 def registration_values(connection, payload, _existing):
@@ -118,12 +194,14 @@ def registration_values(connection, payload, _existing):
         (participant_id, event_id),
     ).fetchone():
         raise InvalidRecord("This participant is already registered for the event.", 409)
+    venue = get_record(connection, "venues", event["venue_id"], "Venue")
+    limit = min(event["capacity"], venue["capacity"])
+    EventCapacity.for_event(connection, event_id, limit).require_seat()
     return {"participant_id": participant_id, "event_id": event_id, "festival_id": event["festival_id"]}
 
 
 VALIDATORS = {
     "venues": venue_values,
-    "events": event_values,
     "participants": participant_values,
     "registrations": registration_values,
 }
@@ -132,6 +210,10 @@ VALIDATORS = {
 def save_record(connection, table, record_id, payload):
     """Use fixed table and column names; bind values as SQL parameters."""
     existing = get_record(connection, table, record_id, "Record") if record_id is not None else None
+    if table == "festivals":
+        return save_festival(connection, payload, existing)
+    if table == "events":
+        return save_event(connection, payload, existing)
     values = VALIDATORS[table](connection, payload, existing)
     if existing is None:
         placeholders = ", ".join("?" for _ in values)

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CLE_TFMS<span id="projectnumber">&#160;Verison 5</span>
+   <div id="projectname">CLE_TFMS<span id="projectnumber">&#160;Sprint 8</span>
    </div>
    <div id="projectbrief">Cleveland Technology Festival Management System</div>
   </td>
@@ -129,6 +129,7 @@ Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a3052874eedb3f0ca1853abddf16b2a3d" id="r_a3052874eedb3f0ca1853abddf16b2a3d"><td class="memItemLeft">tuple&#160;</td><td class="memItemRight"><a class="el" href="#a3052874eedb3f0ca1853abddf16b2a3d">TABLES</a> = (&quot;festivals&quot;, &quot;venues&quot;, &quot;events&quot;, &quot;participants&quot;, &quot;registrations&quot;)</td></tr>
+<tr class="memitem:a2f08694400000fabadcf3c0ee73fb2eb" id="r_a2f08694400000fabadcf3c0ee73fb2eb"><td class="memItemLeft">tuple&#160;</td><td class="memItemRight"><a class="el" href="#a2f08694400000fabadcf3c0ee73fb2eb">REQUIRED_TABLES</a> = (*<a class="el" href="#a3052874eedb3f0ca1853abddf16b2a3d">TABLES</a>, &quot;event_assignments&quot;)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="aa44356c8e0b483eb562d251902226d97" name="aa44356c8e0b483eb562d251902226d97"></a>
@@ -146,7 +147,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <pre class="fragment">Verify table presence and foreign keys, then print row counts.</pre> 
-<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00130">130</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00151">151</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
 
 </div>
 </div>
@@ -165,7 +166,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00022">22</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00023">23</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
 
 </div>
 </div>
@@ -184,7 +185,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <pre class="fragment">Return the current Flask context's database connection.</pre> 
-<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00012">12</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00013">13</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
 
 </div>
 </div>
@@ -203,7 +204,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <pre class="fragment">Attach database lifecycle handling and CLI commands to Flask.</pre> 
-<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00146">146</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00167">167</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
 
 </div>
 </div>
@@ -221,8 +222,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">Create the Sprint 5 tables without clearing existing data.</pre> 
-<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00049">49</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
+<pre class="fragment">Install the current schema without clearing existing data.</pre> 
+<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00050">50</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
 
 </div>
 </div>
@@ -240,8 +241,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">Check that the database file and all Sprint 5 tables exist.</pre> 
-<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00028">28</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
+<pre class="fragment">Check that the current schema has been installed.</pre> 
+<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00029">29</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
 
 </div>
 </div>
@@ -269,7 +270,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00058">58</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00059">59</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
 
 </div>
 </div>
@@ -288,7 +289,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00042">42</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00043">43</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
 
 </div>
 </div>
@@ -307,11 +308,27 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <pre class="fragment">Add one linked sample record to each Sprint 5 table.</pre> 
-<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00076">76</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00077">77</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a2f08694400000fabadcf3c0ee73fb2eb" name="a2f08694400000fabadcf3c0ee73fb2eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f08694400000fabadcf3c0ee73fb2eb">&#9670;&#160;</a></span>REQUIRED_TABLES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">tuple db.REQUIRED_TABLES = (*<a class="el" href="#a3052874eedb3f0ca1853abddf16b2a3d">TABLES</a>, &quot;event_assignments&quot;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="db_8py_source.html#l00010">10</a> of file <a class="el" href="db_8py_source.html">db.py</a>.</p>
+
+</div>
+</div>
 <a id="a3052874eedb3f0ca1853abddf16b2a3d" name="a3052874eedb3f0ca1853abddf16b2a3d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3052874eedb3f0ca1853abddf16b2a3d">&#9670;&#160;</a></span>TABLES</h2>
 

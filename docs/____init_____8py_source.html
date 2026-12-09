@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CLE_TFMS<span id="projectnumber">&#160;Verison 5</span>
+   <div id="projectname">CLE_TFMS<span id="projectnumber">&#160;Sprint 8</span>
    </div>
    <div id="projectbrief">Cleveland Technology Festival Management System</div>
   </td>
@@ -122,107 +122,108 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('____init_____8
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> db</div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">from</span> .records <span class="keyword">import</span> InvalidRecord, read_state, save_record</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#a2e3f33bf11d4e1a041269a7f8a08a5d5">   12</a></span>workspace = Blueprint(<span class="stringliteral">&quot;techfest&quot;</span>, __name__, url_prefix=<span class="stringliteral">&quot;/techfest&quot;</span>)</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#ac784861c152e66f459e4dbaa322cdf1d">   13</a></span>ASSETS = {<span class="stringliteral">&quot;index.html&quot;</span>, <span class="stringliteral">&quot;events.html&quot;</span>, <span class="stringliteral">&quot;attendees.html&quot;</span>, <span class="stringliteral">&quot;registration.html&quot;</span>,</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>          <span class="stringliteral">&quot;admin.html&quot;</span>, <span class="stringliteral">&quot;styles.css&quot;</span>, <span class="stringliteral">&quot;app.js&quot;</span>}</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">from</span> .errors <span class="keyword">import</span> InvalidRecord</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">from</span> .records <span class="keyword">import</span> read_state, save_record</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#a2e3f33bf11d4e1a041269a7f8a08a5d5">   13</a></span>workspace = Blueprint(<span class="stringliteral">&quot;techfest&quot;</span>, __name__, url_prefix=<span class="stringliteral">&quot;/techfest&quot;</span>)</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#ac784861c152e66f459e4dbaa322cdf1d">   14</a></span>ASSETS = {<span class="stringliteral">&quot;index.html&quot;</span>, <span class="stringliteral">&quot;events.html&quot;</span>, <span class="stringliteral">&quot;attendees.html&quot;</span>, <span class="stringliteral">&quot;registration.html&quot;</span>,</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>          <span class="stringliteral">&quot;admin.html&quot;</span>, <span class="stringliteral">&quot;styles.css&quot;</span>, <span class="stringliteral">&quot;app.js&quot;</span>}</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">@workspace.before_request</span></div>
-<div class="foldopen" id="foldopen00018" data-start="" data-end="">
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#aceb04774d216e7127ddf11e902964f87">   18</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#aceb04774d216e7127ddf11e902964f87">require_team_access</a>():</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    password = current_app.config[<span class="stringliteral">&quot;TECHFEST_TEAM_PASSWORD&quot;</span>]</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> password:</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Set TECHFEST_TEAM_PASSWORD on the server to enable the workspace.&quot;</span>}, 503</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    credentials = request.authorization</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordflow">if</span> credentials <span class="keywordflow">and</span> credentials.type == <span class="stringliteral">&quot;basic&quot;</span>:</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        username_ok = hmac.compare_digest((credentials.username <span class="keywordflow">or</span> <span class="stringliteral">&quot;&quot;</span>).encode(), b<span class="stringliteral">&quot;techfest&quot;</span>)</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        password_ok = hmac.compare_digest((credentials.password <span class="keywordflow">or</span> <span class="stringliteral">&quot;&quot;</span>).encode(), password.encode())</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="keywordflow">if</span> username_ok <span class="keywordflow">and</span> password_ok:</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>            <span class="keywordflow">return</span> <span class="keywordtype">None</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Team sign-in required.&quot;</span>}, 401, {</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="stringliteral">&quot;WWW-Authenticate&quot;</span>: <span class="stringliteral">&#39;Basic realm=&quot;CLE TechFest team&quot;, charset=&quot;UTF-8&quot;&#39;</span>,</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    }</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">@workspace.before_request</span></div>
+<div class="foldopen" id="foldopen00019" data-start="" data-end="">
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#aceb04774d216e7127ddf11e902964f87">   19</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#aceb04774d216e7127ddf11e902964f87">require_team_access</a>():</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    password = current_app.config[<span class="stringliteral">&quot;TECHFEST_TEAM_PASSWORD&quot;</span>]</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> password:</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Set TECHFEST_TEAM_PASSWORD on the server to enable the workspace.&quot;</span>}, 503</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    credentials = request.authorization</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordflow">if</span> credentials <span class="keywordflow">and</span> credentials.type == <span class="stringliteral">&quot;basic&quot;</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        username_ok = hmac.compare_digest((credentials.username <span class="keywordflow">or</span> <span class="stringliteral">&quot;&quot;</span>).encode(), b<span class="stringliteral">&quot;techfest&quot;</span>)</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        password_ok = hmac.compare_digest((credentials.password <span class="keywordflow">or</span> <span class="stringliteral">&quot;&quot;</span>).encode(), password.encode())</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        <span class="keywordflow">if</span> username_ok <span class="keywordflow">and</span> password_ok:</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>            <span class="keywordflow">return</span> <span class="keywordtype">None</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Team sign-in required.&quot;</span>}, 401, {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="stringliteral">&quot;WWW-Authenticate&quot;</span>: <span class="stringliteral">&#39;Basic realm=&quot;CLE TechFest team&quot;, charset=&quot;UTF-8&quot;&#39;</span>,</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    }</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">@workspace.after_request</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">@workspace.after_request</span></div>
 </div>
-<div class="foldopen" id="foldopen00035" data-start="" data-end="">
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#a0c57427efc510a2c62ada6d86daff09f">   35</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#a0c57427efc510a2c62ada6d86daff09f">prevent_shared_caching</a>(response):</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    response.headers[<span class="stringliteral">&quot;Cache-Control&quot;</span>] = <span class="stringliteral">&quot;no-store&quot;</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordflow">return</span> response</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="foldopen" id="foldopen00036" data-start="" data-end="">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#a0c57427efc510a2c62ada6d86daff09f">   36</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#a0c57427efc510a2c62ada6d86daff09f">prevent_shared_caching</a>(response):</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    response.headers[<span class="stringliteral">&quot;Cache-Control&quot;</span>] = <span class="stringliteral">&quot;no-store&quot;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">return</span> response</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">@workspace.get(&quot;/&quot;)</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">@workspace.get(&quot;/&quot;)</span></div>
 </div>
-<div class="foldopen" id="foldopen00041" data-start="" data-end="">
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#a149eb92716c1084a935e04a8d95f7347">   41</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#a149eb92716c1084a935e04a8d95f7347">index</a>():</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">return</span> redirect(url_for(<span class="stringliteral">&quot;techfest.asset&quot;</span>, filename=<span class="stringliteral">&quot;index.html&quot;</span>))</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="foldopen" id="foldopen00042" data-start="" data-end="">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#a149eb92716c1084a935e04a8d95f7347">   42</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#a149eb92716c1084a935e04a8d95f7347">index</a>():</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">return</span> redirect(url_for(<span class="stringliteral">&quot;techfest.asset&quot;</span>, filename=<span class="stringliteral">&quot;index.html&quot;</span>))</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">@workspace.get(&quot;/&lt;filename&gt;&quot;)</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="preprocessor">@workspace.get(&quot;/&lt;filename&gt;&quot;)</span></div>
 </div>
-<div class="foldopen" id="foldopen00046" data-start="" data-end="">
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#a805c0c8429177289b5d8f89929ac2614">   46</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#a805c0c8429177289b5d8f89929ac2614">asset</a>(filename):</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">if</span> filename <span class="keywordflow">not</span> <span class="keywordflow">in</span> ASSETS:</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Page not found.&quot;</span>}, 404</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">return</span> send_from_directory(current_app.config[<span class="stringliteral">&quot;TECHFEST_FRONTEND&quot;</span>], filename)</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="foldopen" id="foldopen00047" data-start="" data-end="">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#a805c0c8429177289b5d8f89929ac2614">   47</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#a805c0c8429177289b5d8f89929ac2614">asset</a>(filename):</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">if</span> filename <span class="keywordflow">not</span> <span class="keywordflow">in</span> ASSETS:</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Page not found.&quot;</span>}, 404</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">return</span> send_from_directory(current_app.config[<span class="stringliteral">&quot;TECHFEST_FRONTEND&quot;</span>], filename)</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">@workspace.get(&quot;/api/state&quot;)</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="preprocessor">@workspace.get(&quot;/api/state&quot;)</span></div>
 </div>
-<div class="foldopen" id="foldopen00053" data-start="" data-end="">
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#ab17a28cf017dbd6430c6186d0cc8a13b">   53</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#ab17a28cf017dbd6430c6186d0cc8a13b">state</a>():</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> <a class="code hl_function" href="namespacedb.html#aa98df63d22c6a1ce610df94d2c1abcc1">db.is_initialized</a>():</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;The database has not been initialized.&quot;</span>}, 503</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    connection = <a class="code hl_function" href="namespacedb.html#a1b1d62fd3da70e7f7b742e6ca9ec0e74">db.get_db</a>()</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">with</span> connection:</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        connection.execute(<span class="stringliteral">&quot;BEGIN&quot;</span>)</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">return</span> read_state(connection)</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="foldopen" id="foldopen00054" data-start="" data-end="">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#ab17a28cf017dbd6430c6186d0cc8a13b">   54</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#ab17a28cf017dbd6430c6186d0cc8a13b">state</a>():</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> <a class="code hl_function" href="namespacedb.html#aa98df63d22c6a1ce610df94d2c1abcc1">db.is_initialized</a>():</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;The database has not been initialized.&quot;</span>}, 503</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    connection = <a class="code hl_function" href="namespacedb.html#a1b1d62fd3da70e7f7b742e6ca9ec0e74">db.get_db</a>()</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keyword">with</span> connection:</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        connection.execute(<span class="stringliteral">&quot;BEGIN&quot;</span>)</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">return</span> read_state(connection)</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="preprocessor">@workspace.post(&quot;/api/&lt;table&gt;&quot;)</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="preprocessor">@workspace.patch(&quot;/api/&lt;table&gt;/&lt;int:record_id&gt;&quot;)</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="preprocessor">@workspace.post(&quot;/api/&lt;table&gt;&quot;)</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="preprocessor">@workspace.patch(&quot;/api/&lt;table&gt;/&lt;int:record_id&gt;&quot;)</span></div>
 </div>
-<div class="foldopen" id="foldopen00064" data-start="" data-end="">
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#a82e31cf7eb57e0d53154ef99c111223e">   64</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#a82e31cf7eb57e0d53154ef99c111223e">write</a>(table, record_id=None):</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordflow">if</span> table <span class="keywordflow">not</span> <span class="keywordflow">in</span> (<span class="stringliteral">&quot;venues&quot;</span>, <span class="stringliteral">&quot;events&quot;</span>, <span class="stringliteral">&quot;participants&quot;</span>, <span class="stringliteral">&quot;registrations&quot;</span>):</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Unknown resource.&quot;</span>}, 404</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordflow">if</span> record_id <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> table == <span class="stringliteral">&quot;registrations&quot;</span>:</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Registrations can only be created here.&quot;</span>}, 405</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> request.is_json:</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Send a JSON request.&quot;</span>}, 415</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    payload = request.get_json(silent=<span class="keyword">True</span>)</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> isinstance(payload, dict):</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Send a JSON object.&quot;</span>}, 400</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> <a class="code hl_function" href="namespacedb.html#aa98df63d22c6a1ce610df94d2c1abcc1">db.is_initialized</a>():</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;The database has not been initialized.&quot;</span>}, 503</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    connection = <a class="code hl_function" href="namespacedb.html#a1b1d62fd3da70e7f7b742e6ca9ec0e74">db.get_db</a>()</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordflow">try</span>:</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keyword">with</span> connection:</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            connection.execute(<span class="stringliteral">&quot;BEGIN IMMEDIATE&quot;</span>)</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            save_record(connection, table, record_id, payload)</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            snapshot = read_state(connection)</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">except</span> InvalidRecord <span class="keyword">as</span> error:</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: str(error)}, error.status</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">except</span> sqlite3.IntegrityError:</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;The record could not be saved. Check the selected values.&quot;</span>}, 409</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordflow">except</span> sqlite3.OperationalError:</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        current_app.logger.exception(<span class="stringliteral">&quot;SQLite write failed&quot;</span>)</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;The database is unavailable. Try again shortly.&quot;</span>}, 503</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordflow">return</span> snapshot, 201 <span class="keywordflow">if</span> record_id <span class="keywordflow">is</span> <span class="keywordtype">None</span> <span class="keywordflow">else</span> 200</div>
+<div class="foldopen" id="foldopen00065" data-start="" data-end="">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="namespacemiddleware.html#a82e31cf7eb57e0d53154ef99c111223e">   65</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacemiddleware.html#a82e31cf7eb57e0d53154ef99c111223e">write</a>(table, record_id=None):</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">if</span> table <span class="keywordflow">not</span> <span class="keywordflow">in</span> db.TABLES:</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Unknown resource.&quot;</span>}, 404</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordflow">if</span> record_id <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span> <span class="keywordflow">and</span> table == <span class="stringliteral">&quot;registrations&quot;</span>:</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Registrations can only be created here.&quot;</span>}, 405</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> request.is_json:</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Send a JSON request.&quot;</span>}, 415</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    payload = request.get_json(silent=<span class="keyword">True</span>)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> isinstance(payload, dict):</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;Send a JSON object.&quot;</span>}, 400</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> <a class="code hl_function" href="namespacedb.html#aa98df63d22c6a1ce610df94d2c1abcc1">db.is_initialized</a>():</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;The database has not been initialized.&quot;</span>}, 503</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    connection = <a class="code hl_function" href="namespacedb.html#a1b1d62fd3da70e7f7b742e6ca9ec0e74">db.get_db</a>()</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordflow">try</span>:</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keyword">with</span> connection:</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            connection.execute(<span class="stringliteral">&quot;BEGIN IMMEDIATE&quot;</span>)</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            save_record(connection, table, record_id, payload)</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            snapshot = read_state(connection)</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">except</span> InvalidRecord <span class="keyword">as</span> error:</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: str(error)}, error.status</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordflow">except</span> sqlite3.IntegrityError:</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;The record could not be saved. Check the selected values.&quot;</span>}, 409</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">except</span> sqlite3.OperationalError:</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        current_app.logger.exception(<span class="stringliteral">&quot;SQLite write failed&quot;</span>)</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keywordflow">return</span> {<span class="stringliteral">&quot;error&quot;</span>: <span class="stringliteral">&quot;The database is unavailable. Try again shortly.&quot;</span>}, 503</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">return</span> snapshot, 201 <span class="keywordflow">if</span> record_id <span class="keywordflow">is</span> <span class="keywordtype">None</span> <span class="keywordflow">else</span> 200</div>
 </div>
-<div class="ttc" id="anamespacedb_html_a1b1d62fd3da70e7f7b742e6ca9ec0e74"><div class="ttname"><a href="namespacedb.html#a1b1d62fd3da70e7f7b742e6ca9ec0e74">db.get_db</a></div><div class="ttdeci">get_db()</div><div class="ttdef"><b>Definition</b> <a href="db_8py_source.html#l00012">db.py:12</a></div></div>
-<div class="ttc" id="anamespacedb_html_aa98df63d22c6a1ce610df94d2c1abcc1"><div class="ttname"><a href="namespacedb.html#aa98df63d22c6a1ce610df94d2c1abcc1">db.is_initialized</a></div><div class="ttdeci">is_initialized()</div><div class="ttdef"><b>Definition</b> <a href="db_8py_source.html#l00028">db.py:28</a></div></div>
-<div class="ttc" id="anamespacemiddleware_html_a0c57427efc510a2c62ada6d86daff09f"><div class="ttname"><a href="namespacemiddleware.html#a0c57427efc510a2c62ada6d86daff09f">middleware.prevent_shared_caching</a></div><div class="ttdeci">prevent_shared_caching(response)</div><div class="ttdef"><b>Definition</b> <a href="#l00035">__init__.py:35</a></div></div>
-<div class="ttc" id="anamespacemiddleware_html_a149eb92716c1084a935e04a8d95f7347"><div class="ttname"><a href="namespacemiddleware.html#a149eb92716c1084a935e04a8d95f7347">middleware.index</a></div><div class="ttdeci">index()</div><div class="ttdef"><b>Definition</b> <a href="#l00041">__init__.py:41</a></div></div>
-<div class="ttc" id="anamespacemiddleware_html_a805c0c8429177289b5d8f89929ac2614"><div class="ttname"><a href="namespacemiddleware.html#a805c0c8429177289b5d8f89929ac2614">middleware.asset</a></div><div class="ttdeci">asset(filename)</div><div class="ttdef"><b>Definition</b> <a href="#l00046">__init__.py:46</a></div></div>
-<div class="ttc" id="anamespacemiddleware_html_a82e31cf7eb57e0d53154ef99c111223e"><div class="ttname"><a href="namespacemiddleware.html#a82e31cf7eb57e0d53154ef99c111223e">middleware.write</a></div><div class="ttdeci">write(table, record_id=None)</div><div class="ttdef"><b>Definition</b> <a href="#l00064">__init__.py:64</a></div></div>
-<div class="ttc" id="anamespacemiddleware_html_ab17a28cf017dbd6430c6186d0cc8a13b"><div class="ttname"><a href="namespacemiddleware.html#ab17a28cf017dbd6430c6186d0cc8a13b">middleware.state</a></div><div class="ttdeci">state()</div><div class="ttdef"><b>Definition</b> <a href="#l00053">__init__.py:53</a></div></div>
-<div class="ttc" id="anamespacemiddleware_html_aceb04774d216e7127ddf11e902964f87"><div class="ttname"><a href="namespacemiddleware.html#aceb04774d216e7127ddf11e902964f87">middleware.require_team_access</a></div><div class="ttdeci">require_team_access()</div><div class="ttdef"><b>Definition</b> <a href="#l00018">__init__.py:18</a></div></div>
+<div class="ttc" id="anamespacedb_html_a1b1d62fd3da70e7f7b742e6ca9ec0e74"><div class="ttname"><a href="namespacedb.html#a1b1d62fd3da70e7f7b742e6ca9ec0e74">db.get_db</a></div><div class="ttdeci">get_db()</div><div class="ttdef"><b>Definition</b> <a href="db_8py_source.html#l00013">db.py:13</a></div></div>
+<div class="ttc" id="anamespacedb_html_aa98df63d22c6a1ce610df94d2c1abcc1"><div class="ttname"><a href="namespacedb.html#aa98df63d22c6a1ce610df94d2c1abcc1">db.is_initialized</a></div><div class="ttdeci">is_initialized()</div><div class="ttdef"><b>Definition</b> <a href="db_8py_source.html#l00029">db.py:29</a></div></div>
+<div class="ttc" id="anamespacemiddleware_html_a0c57427efc510a2c62ada6d86daff09f"><div class="ttname"><a href="namespacemiddleware.html#a0c57427efc510a2c62ada6d86daff09f">middleware.prevent_shared_caching</a></div><div class="ttdeci">prevent_shared_caching(response)</div><div class="ttdef"><b>Definition</b> <a href="#l00036">__init__.py:36</a></div></div>
+<div class="ttc" id="anamespacemiddleware_html_a149eb92716c1084a935e04a8d95f7347"><div class="ttname"><a href="namespacemiddleware.html#a149eb92716c1084a935e04a8d95f7347">middleware.index</a></div><div class="ttdeci">index()</div><div class="ttdef"><b>Definition</b> <a href="#l00042">__init__.py:42</a></div></div>
+<div class="ttc" id="anamespacemiddleware_html_a805c0c8429177289b5d8f89929ac2614"><div class="ttname"><a href="namespacemiddleware.html#a805c0c8429177289b5d8f89929ac2614">middleware.asset</a></div><div class="ttdeci">asset(filename)</div><div class="ttdef"><b>Definition</b> <a href="#l00047">__init__.py:47</a></div></div>
+<div class="ttc" id="anamespacemiddleware_html_a82e31cf7eb57e0d53154ef99c111223e"><div class="ttname"><a href="namespacemiddleware.html#a82e31cf7eb57e0d53154ef99c111223e">middleware.write</a></div><div class="ttdeci">write(table, record_id=None)</div><div class="ttdef"><b>Definition</b> <a href="#l00065">__init__.py:65</a></div></div>
+<div class="ttc" id="anamespacemiddleware_html_ab17a28cf017dbd6430c6186d0cc8a13b"><div class="ttname"><a href="namespacemiddleware.html#ab17a28cf017dbd6430c6186d0cc8a13b">middleware.state</a></div><div class="ttdeci">state()</div><div class="ttdef"><b>Definition</b> <a href="#l00054">__init__.py:54</a></div></div>
+<div class="ttc" id="anamespacemiddleware_html_aceb04774d216e7127ddf11e902964f87"><div class="ttname"><a href="namespacemiddleware.html#aceb04774d216e7127ddf11e902964f87">middleware.require_team_access</a></div><div class="ttdeci">require_team_access()</div><div class="ttdef"><b>Definition</b> <a href="#l00019">__init__.py:19</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
